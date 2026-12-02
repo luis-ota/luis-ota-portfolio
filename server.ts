@@ -1,12 +1,12 @@
-const PORTA = Number(process.env.PORT || 3000);
-const RAIZ = new URL("./public", import.meta.url).pathname;
+const PORT = Number(process.env.PORT || 3000);
+const ROOT = new URL("./public", import.meta.url).pathname;
 
-// Destino estável do Instagram da Isa: o portfólio sempre linka /instagram.
-// Se ela trocar o @, atualize só esta constante (e o texto em public/i18n.js).
+// Stable Instagram target for the client review: the portfolio always links to /instagram.
+// If the handle changes, update only this constant (and the text in public/i18n.js).
 const INSTAGRAM_URL =
   process.env.INSTAGRAM_URL || "https://www.instagram.com/isacreates.comm/";
 
-const TIPOS: Record<string, string> = {
+const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -17,82 +17,83 @@ const TIPOS: Record<string, string> = {
   ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".woff2": "font/woff2",
 };
 
-function cachePara(extensao: string): string {
-  if (extensao === ".html") return "no-cache";
-  if (extensao === ".css" || extensao === ".js") return "public, max-age=3600";
+function cacheFor(extension: string): string {
+  if (extension === ".html") return "no-cache";
+  if (extension === ".css" || extension === ".js") return "public, max-age=3600";
   return "public, max-age=604800";
 }
 
-const CABECALHOS_FIXOS: Record<string, string> = {
+const BASE_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "x-frame-options": "DENY",
 };
 
-function responder(corpo: string, status: number, extras: Record<string, string> = {}) {
-  return new Response(corpo, {
+function respond(body: string, status: number, extras: Record<string, string> = {}) {
+  return new Response(body, {
     status,
-    headers: { "content-type": "text/plain; charset=utf-8", ...CABECALHOS_FIXOS, ...extras },
+    headers: { "content-type": "text/plain; charset=utf-8", ...BASE_HEADERS, ...extras },
   });
 }
 
-const servidor = Bun.serve({
-  port: PORTA,
+const server = Bun.serve({
+  port: PORT,
   async fetch(req) {
     const url = new URL(req.url);
-    let caminho = decodeURIComponent(url.pathname);
+    let pathname = decodeURIComponent(url.pathname);
 
-    if (caminho === "/instagram" || caminho === "/instagram/") {
+    if (pathname === "/instagram" || pathname === "/instagram/") {
       return new Response(null, {
         status: 302,
         headers: {
           location: INSTAGRAM_URL,
           "cache-control": "no-store",
-          ...CABECALHOS_FIXOS,
+          ...BASE_HEADERS,
         },
       });
     }
 
-    if (caminho === "/") caminho = "/index.html";
+    if (pathname === "/") pathname = "/index.html";
 
-    // O mundo "papelaria indigo" agora vive só em /creative.
-    if (caminho === "/neo" || caminho === "/neo/") {
+    // The "indigo stationery" world now lives only at /creative.
+    if (pathname === "/neo" || pathname === "/neo/") {
       return new Response(null, {
         status: 302,
         headers: {
           location: "/creative",
           "cache-control": "no-store",
-          ...CABECALHOS_FIXOS,
+          ...BASE_HEADERS,
         },
       });
     }
-    if (caminho === "/creative" || caminho === "/creative/") {
-      caminho = "/creative/index.html";
+    if (pathname === "/creative" || pathname === "/creative/") {
+      pathname = "/creative/index.html";
     }
 
-    if (caminho.includes("..")) {
-      return responder("Não encontrado", 404);
+    if (pathname.includes("..")) {
+      return respond("Not found", 404);
     }
 
-    const arquivo = Bun.file(RAIZ + caminho);
-    if (await arquivo.exists()) {
-      const extensao = caminho.slice(caminho.lastIndexOf("."));
-      return new Response(arquivo, {
+    const file = Bun.file(ROOT + pathname);
+    if (await file.exists()) {
+      const extension = pathname.slice(pathname.lastIndexOf("."));
+      return new Response(file, {
         headers: {
-          "content-type": TIPOS[extensao] || "application/octet-stream",
-          "cache-control": cachePara(extensao),
-          ...CABECALHOS_FIXOS,
+          "content-type": MIME_TYPES[extension] || "application/octet-stream",
+          "cache-control": cacheFor(extension),
+          ...BASE_HEADERS,
         },
       });
     }
 
-    return responder("Não encontrado", 404);
+    return respond("Not found", 404);
   },
 });
 
-console.log(`Portfólio rodando em http://localhost:${servidor.port}`);
+console.log(`Portfolio running at http://localhost:${server.port}`);

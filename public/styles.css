@@ -730,6 +730,15 @@ a[href^="https://blog"],
   color: var(--sinal-texto);
   text-decoration-color: var(--sinal);
 }
+.projeto-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tinta-suave);
+}
 
 .projeto-glyph {
   flex: none;

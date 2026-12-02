@@ -17,44 +17,54 @@ Secondary: recruiters and peers checking the same page for remote full-stack wor
 
 ## Product Purpose
 
-A single-page portfolio for Luís Otávio Silva Santos, full-stack developer in
-Curitiba, PR. It presents services, selected anonymous projects, and technologies,
-then converts interest into a scheduled diagnostic call or a direct message.
-Success means booked conversations and qualified contacts.
+A portfolio for Luís Otávio Silva Santos, full-stack and AI engineer
+in Curitiba, PR. It presents services, selected projects, and technologies, then
+converts interest into a direct WhatsApp conversation. Success means qualified
+conversations and contacts.
 
 ## Positioning
 
-Hands-on full-stack builder who ships outcomes across web, mobile, automation,
-infrastructure, and AI, from first prototype to production. Software carried by
-results, not by stack buzzwords. Curitiba-based, available remotely.
+Hands-on full-stack and AI engineer who ships outcomes across web, mobile,
+automation, infrastructure, and AI, from first prototype to production. Five
+years building software, two of them focused on applied AI, including a
+production MCP server with 25 tools. Software carried by results, not by stack
+buzzwords. Curitiba-based, available remotely.
 
 ## Operating Context
 
 Contact flows through WhatsApp, e-mail, LinkedIn, and GitHub. The primary CTA
-opens agendar.wired.rs (scheduling). The site is statically generated content
-served by a Bun HTTP server, originally Brazilian Portuguese; English is now the
-default language with a Brazilian Portuguese option.
+opens WhatsApp. The site is statically generated content served by a Bun HTTP
+server, originally Brazilian Portuguese; English is now the default language
+with a Brazilian Portuguese option. Deploys run through GitHub Actions, GHCR,
+and Coolify.
 
 ## Capabilities and Constraints
 
-- Static single page: HTML, CSS, and vanilla JS; no framework, no build step.
-- Served by `server.ts` (Bun) in Docker; deploy target is an Ubuntu VPS with
-  Docker, Docker Compose, and Nginx reverse proxy in front.
-- Bilingual: English default, PT-BR toggle, client-side, preference persisted.
-- Confirmed facts only: Swaptop with 3,028 downloads (crates.io), PUCPR Software
-  Engineering undergraduate, the project descriptions, and the published contact
-  details (WhatsApp, e-mail, LinkedIn, GitHub, location).
-- Public, linkable projects: AfroRetratos (live site + GitHub), AppTransportadora
-  and rag-ai-chat (GitHub), Swaptop (GitHub + crates.io). The factory ticketing
-  system stays anonymous, with no client names, logos, testimonials, or links.
+- Static pages: HTML, CSS, and vanilla JS; no framework, no build step.
+- Served by `server.ts` (Bun) in Docker; deploy runs through GitHub Actions,
+  GHCR, and Coolify.
+- Bilingual: English default on `/`, PT-BR default on `/creative`, client-side
+  toggle, preference persisted.
+- Confirmed facts only: five years building software (including freelance and
+  personal projects), two years of applied AI, a production MCP server with 25
+  tools, human-in-the-loop approvals, OAuth 2.1 + PKCE, Swaptop with 160+ GitHub
+  stars, PUCPR Software Engineering graduating in December 2026, English B2, and
+  the published contact details (WhatsApp, e-mail, LinkedIn, GitHub, location).
+- Public, linkable projects: Infra Portfolio, Movestop, Swaptop, SmartSec, and
+  the UFPR Data Analysis Agent (GitHub and live links where available). sheeps is
+  in development and has no public link yet.
+- Private products are named with live sites only, never repository names:
+  Cryptolab, Wired Leads, Vitrines, and Peladafy. Trendia is a paused MVP with no
+  link. No private repository names, secrets, internal hostnames, client data, or
+  commercial details may be published.
 - One client review is shown: Isabella Monteiro (@isacreates.comm), advertising
   professional (publicitária), about AfroRetratos. The current quote is a
   draft prepared at the owner's request and must be confirmed with her before it
   is treated as verified copy; only real, approved testimonials may be added.
 - The review's Instagram link uses the stable `/instagram` redirect from
   `server.ts` (`INSTAGRAM_URL`), so the URL survives a handle change.
-- Stack highlights include Expo/React Native, Redis, and RabbitMQ alongside the
-  existing services, technologies, marquee, and terminal.
+- Stack highlights include Python, TypeScript, Rust, Expo/React Native,
+  PostgreSQL, CI/CD, observability, and zero-recurring-cost cloud infrastructure.
 - SEO metadata, JSON-LD, robots.txt, and sitemap.xml must stay valid.
 - Respect `prefers-reduced-motion`; keep the page lightweight and fast.
 
@@ -67,24 +77,40 @@ plain-spoken, outcome-focused English in EN mode. No fabricated proof.
 
 ## Evidence on Hand
 
-- AfroRetratos: live cultural platform (Next.js 16, React 19, PostgreSQL,
-  Drizzle, Redis, Tailwind CSS, Docker) with event agenda and anonymous
-  moderated community feed, built for a PUCPR advertising and cinema collective.
-  Live: https://afroretratos.wired.rs · Code: github.com/luis-ota/afroretratos
-- Freight/delivery mobile app (Flutter, Firebase): github.com/luis-ota/AppTransportadora
-- AI data analysis and RAG platform (Python, Streamlit, LlamaIndex, Gemini):
-  github.com/luis-ota/rag-ai-chat
-- Swaptop CLI (Rust, Tokio), 3,028 downloads: github.com/luis-ota/swaptop ·
-  crates.io/crates/swaptop
-- Factory ticketing and monitoring web system (Next.js, Flask, PostgreSQL):
-  client work, no public link.
+- Cryptolab: market analytics and paper-trading SaaS with a production MCP server
+  (25 tools), human-approved write proposals, OAuth 2.1 + PKCE, background
+  workers, and PostgreSQL. Live: https://cryptolab.wired.rs
+- Wired Leads: AI-assisted prospecting with a user-configurable LLM provider and
+  migration/AI-budget tests in CI. Live: https://leads.wired.rs
+- Vitrines: creator storefront platform built as an Expo/React Native and Next.js
+  monorepo. Live: https://vitrines.me
+- Peladafy: React Native/Expo bookings and Pix payments. Live: https://peladafy.wired.rs
+- Trendia: paused AI image-remix MVP with a Rust/Axum/Sea-ORM backend, a
+  React/TypeScript frontend, a multi-provider AI router, and signed payment
+  webhooks. No public link.
+- Infra Portfolio: zero-recurring-cost reference cloud with Oracle Always Free,
+  Coolify, GitHub Actions, GHCR, PostgreSQL, Redis, OpenTofu examples, and ADRs.
+  Code: github.com/luis-ota/infra-portfolio
+- Movestop: authoritative WebSocket duel game with E2E tests and CI deploy.
+  Live: https://movestop.wired.rs · Code: github.com/luis-ota/movestop
+- Swaptop: Rust TUI swap monitor, 160+ GitHub stars, published on crates.io.
+  Code: github.com/luis-ota/swaptop
+- SmartSec: Rust capstone with LLM-assisted security analysis and Nmap/Nuclei in
+  rootless Podman. Code: github.com/luis-ota/smartsec-rust
+- Data Analysis Agent: ReAct + RAG hybrid agent from the UFPR Data Hackathon 2025.
+  Code: github.com/luis-ota/hackathon-ufpr-dados-2025
+- sheeps: Rust multi-agent orchestration control plane, in development.
+- AfroRetratos: live cultural platform (Next.js, React, PostgreSQL, Redis) with
+  an event agenda and anonymous moderated community feed. The client review is
+  about this project. Live: https://afroretratos.wired.rs
 - Live site: https://portfolio.wired.rs
 - Source: github.com/luis-ota/luis-ota-portfolio
 
 ## Product Principles
 
 1. Outcome over technology: every claim ties to a real result.
-2. Anonymous by default: competence is shown through work, never client names.
+2. Private by default: private products show a live site only, never a repository
+   name, client data, or commercial detail.
 3. English-first reach, Portuguese-native hospitality.
 4. Fast, light, and accessible on any device.
 5. A clear next step is always one action away.

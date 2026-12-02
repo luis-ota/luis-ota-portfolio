@@ -39,11 +39,11 @@ owns its own colors, type, and components.
 
 ## Shared rules
 
-- No em dashes in copy. English is the default language; PT-BR is a toggle that
-  persists in `localStorage` under `luis-ota:lang`.
-- No fabricated claims; projects stay anonymous except AfroRetratos, whose live
-  site and GitHub are linked.
+- No em dashes in copy. English is the default on `/`; PT-BR is the default on
+  `/creative`. Both toggle and persist in `localStorage` under `luis-ota:lang`.
+- No fabricated claims. Public projects link to their public repositories;
+  private products appear by name and live site only, never by repository name.
 - The Instagram link uses the stable `/instagram` redirect from `server.ts`.
 - Raster provenance: the classic world ships `og-image.png` built from the
-  studio's own composition; the neo world ships no rasters at all (every visual
-  is CSS or inline SVG).
+  studio's own composition; `/creative` ships `og.jpg` for social previews, while
+  its in-page visuals are CSS or inline SVG.
